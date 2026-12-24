@@ -53,7 +53,7 @@ export function Projects() {
               Featured Projects
             </h2>
             <p className="mt-3 text-base text-slate-600 dark:text-[#B5C8D5] max-w-2xl">
-              Production-ready engineering systems spanning automated AST vulnerability triage, real-time telemetry scoreboards, and clinical symptom decision engines.
+              Engineering systems spanning computer-vision road safety, multi-agent enterprise RAG, MCP voice assistants, automated AST code triage, and real-time telemetry platforms.
             </p>
           </Reveal>
 

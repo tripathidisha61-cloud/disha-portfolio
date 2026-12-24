@@ -177,6 +177,89 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "safecross-ai",
+    title: "SafeCross AI",
+    description:
+      "Preventive road-safety AI that turns existing junction CCTV footage into a ranked list of dangerous pedestrian crossings using calibrated TTC, DRAC, CPA, and PET surrogate safety measures with video evidence.",
+    longDescription:
+      "Software-only AI for preventive road safety requiring no new hardware or sensors. Watches junction video using pretrained YOLOv8 + ByteTrack/BoT-SORT, projects foot/wheel contact points into calibrated ground-plane meters via RANSAC homography, captures near-misses through a hysteresis state machine, and delivers exposure-normalized hotspot rankings and authority-ready reports.",
+    technologies: ["Python", "YOLOv8", "OpenCV", "SciPy", "Shapely", "Streamlit", "Plotly", "pytest"],
+    image: "/images/safecross.png",
+    githubUrl: "https://github.com/tripathidisha61-cloud/safecross-ai",
+    devStatus: "Prototype",
+    featured: true,
+    architecture:
+      "Junction CCTV Video -> YOLOv8 Detection -> ByteTrack / BoT-SORT Tracking -> RANSAC Homography (px to m) -> TTC / DRAC / CPA / PET Engine -> Event State Machine & Privacy Clips -> Exposure-Normalized Hotspot Scoring -> Rules Engine & Authority Report -> Streamlit Dashboard",
+    highlights: [
+      "Rider-overlap filtering excludes motorcyclists/cyclists overlapping two-wheelers so they are not miscounted as pedestrians",
+      "Ground-plane homography calibration with >=4 clicked points, RANSAC, inverse mapping, top-down warp preview, and known-distance error checks",
+      "FPS-independent kinematics using Savitzky-Golay smoothing with edge-to-edge radii, TTC, DRAC, CPA, and PET surrogate safety measures",
+      "Transparent exposure-normalized scoring (raw harm score + conflicts per 100 unique pedestrian crossings) with threshold sensitivity checks",
+      "Auto-generates vector junction_map.svg and printable authority_report.html (PDF-ready) plus privacy-blurred H.264 clips",
+      "In-app manual clip review & validation CLI for precision/recall/F1, Cohen's kappa, threshold sweeps, and ablation tables",
+    ],
+    challengesSolved: [
+      "Handled the lack of a dedicated rider class in COCO via box-overlap heuristics to reduce false pedestrian detections",
+      "Stabilized noisy frame-by-frame trajectories with time-window regression, Savitzky-Golay smoothing, hysteresis, cooldowns, and rolling pre/post buffers",
+      "Built privacy-preserving clip export blurring upper person and lower vehicle regions with no face recognition, plate OCR, or ReID storage",
+      "Configured GitHub Actions CI running syntax checks, pytest unit tests, and synthetic pipeline smoke tests on every push",
+    ],
+  },
+  {
+    id: "workforce-iq",
+    title: "WorkforceIQ",
+    description:
+      "Autonomous HR intelligence and multi-agent orchestrator unifying candidate resumes, adaptive interviewing, employee risk telemetry, and cited policy RAG behind explainable insights and human-in-the-loop HR approval.",
+    longDescription:
+      "AI-driven enterprise HR decision-support platform that routes candidate resumes, job requisitions, employee performance/engagement telemetry, and HR policy PDFs through an AI Orchestrator (Recruitment, Interview, and Policy RAG agents) and Reasoning Engine backed by PostgreSQL, pgvector, and LLMs—keeping final authority with HR reviewers.",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "pgvector", "Recharts", "RAG"],
+    image: "/images/workforce-iq.png",
+    githubUrl: "https://github.com/tripathidisha61-cloud/workforce-iq",
+    devStatus: "Prototype",
+    featured: true,
+    architecture:
+      "React + TypeScript UI -> Node / Express REST API -> AI Orchestrator -> Recruitment / Interview / Policy RAG Agents -> Reasoning Engine (Skill Gaps & Risk) -> PostgreSQL + pgvector + LLM -> Explainable Insight -> Human-in-the-Loop HR Approval",
+    highlights: [
+      "HR Intelligence Dashboard with Recharts hiring pipeline funnel, workforce health radar, and real-time KPI alerts across candidates, employees, and risk signals",
+      "Transparent candidate match formula (0.50 × Skill + 0.30 × Semantic + 0.20 × Experience) with per-skill strength labels and skill-gap detection",
+      "Adaptive Interview Agent generating tailored gap-focused technical questions with structured Technical, Communication, and Problem Solving evaluation",
+      "Employee Intelligence & Risk Engine combining engagement, attendance, performance, and skill growth into non-punitive upskilling suggestions",
+      "Policy AI RAG grounded on 5 HR policy PDFs returning exact document, section, and page citations with an interactive source chunk viewer",
+      "Central Human-in-the-Loop HR approval queue (Approve / Reject / Audit Notes) plus personalized 4-week adaptive onboarding roadmaps",
+    ],
+    challengesSolved: [
+      "Eliminated opaque black-box hiring/risk scores using transparent weighted formulas and explainable contributing factors",
+      "Enforced responsible AI safeguards by positioning AI outputs as decision-support signals requiring explicit human approval and audit notes",
+      "Prevented ungrounded policy responses by tying every RAG answer to verifiable source PDF chunks, sections, and page numbers",
+    ],
+  },
+  {
+    id: "campuspilot-ai",
+    title: "CampusPilot AI",
+    description:
+      "Voice-first academic productivity agent turning natural-language workload descriptions into feasible study plans, persistent tasks, and active recall quizzes via MCP Streamable HTTP tools and Amazon Bedrock.",
+    longDescription:
+      "Built for the Alexa+ (MCP Streamable HTTP, Spec 2025-11-25) and AWS Builder (Amazon Bedrock) tracks. Interprets multi-intent student prompts, queries persistent academic records via 7 official Model Context Protocol tools, executes a deterministic constraint-aware planner (S = 0.5D + 0.3I + 0.2E), and delivers concealed-answer active recall quizzes with Web Speech voice synthesis and recognition.",
+    technologies: ["React 18", "Vite", "Tailwind CSS", "Node.js", "Express 5", "MCP SDK", "Amazon Bedrock", "MongoDB"],
+    image: "/images/campuspilot.png",
+    githubUrl: "https://github.com/tripathidisha61-cloud/campuspilot-ai",
+    devStatus: "Completed",
+    featured: true,
+    architecture:
+      "React + Vite + Tailwind UI (Alexa+ Voice Sim) -> Express 5 AI Orchestrator -> MCP Server (Streamable HTTP /mcp, Spec 2025-11-25) + Amazon Bedrock (Claude 3 Haiku / Titan) -> Deterministic Planner (S = 0.5D + 0.3I + 0.2E) -> MongoDB Atlas (Mongoose + Local Sync)",
+    highlights: [
+      "Exposes 7 live MCP tools over Streamable HTTP (/mcp): get_tasks, create_task, update_task, complete_task, plan_day, generate_quiz, and submit_quiz",
+      "Deterministic constraint-aware planner (S = 0.5D + 0.3I + 0.2E) inserting mandatory 15-minute breaks and surfacing explicit overload warnings for deferred tasks",
+      "Amazon Bedrock runtime integration (@aws-sdk/client-bedrock-runtime) supporting Claude 3 Haiku and Amazon Titan for quiz generation and intent routing",
+      "Active recall quiz engine keeping answer keys concealed until submission, then returning scores, percentages, and conceptual explanations",
+      "Alexa+ voice-first simulation via Web Speech API plus a live MCP Inspector logging tool calls, durations, and Zod-validated schemas",
+    ],
+    challengesSolved: [
+      "Prevented LLM-hallucinated impossible timetables by computing time allocation and deadline packing deterministically with Zod schema validation",
+      "Guaranteed zero-setup reliability by pairing MongoDB Atlas and Amazon Bedrock with resilient embedded local persistence and domain knowledge fallbacks",
+    ],
+  },
+  {
     id: "repomedic-ai",
     title: "RepoMedic AI",
     description:
@@ -304,29 +387,6 @@ export const PROJECTS: Project[] = [
     challengesSolved: [
       "Architected zero-leakage patient metadata segregation with schema-level tenant partitioning",
       "Engineered robust fallback to emergency helplines for high-risk triage flags",
-    ],
-  },
-  {
-    id: "campuspilot-ai",
-    title: "CampusPilot AI",
-    description:
-      "Context-aware student resource indexing and autonomous Q&A platform for academic curricula, timetables, and campus workflows.",
-    longDescription:
-      "Vector-indexed academic assistant providing contextual semantic search across engineering syllabi, circulars, and departmental resources.",
-    technologies: ["Python", "LangChain", "FastAPI", "React", "ChromaDB"],
-    image: "/images/campuspilot.png",
-    githubUrl: "https://github.com/tripathidisha61-cloud",
-    devStatus: "Prototype",
-    featured: true,
-    architecture:
-      "Campus Documents / Syllabi -> PyPDF / Markdown Ingestion -> Semantic Chunking -> ChromaDB Vector Store -> FastAPI Query Router -> React Chatbot Interface",
-    highlights: [
-      "Fast semantic retrieval across 500+ pages of academic curricula and college circulars",
-      "Strict citation attribution referencing exact academic calendar pages and circular numbers",
-      "Low-latency response streaming via Server-Sent Events (SSE)",
-    ],
-    challengesSolved: [
-      "Resolved hallucination issues by enforcing strict contextual boundaries and retrieval threshold scores",
     ],
   },
 ];
@@ -802,8 +862,18 @@ export const MNC_ROLES: RoleAlignment[] = [
       },
       {
         name: "CampusPilot AI",
-        contribution: "Vectorized academic curricula across 500+ pages with semantic chunking.",
-        metrics: "Zero-hallucination guardrails with precise syllabus page citations.",
+        contribution: "Built a voice-first academic agent with 7 MCP Streamable HTTP tools, Amazon Bedrock quiz generation, and a deterministic planner.",
+        metrics: "Constraint-aware scheduling (S = 0.5D + 0.3I + 0.2E) with zero-setup fallback and overload detection.",
+      },
+      {
+        name: "SafeCross AI",
+        contribution: "Engineered a YOLOv8 + ByteTrack/BoT-SORT near-miss pipeline with RANSAC homography and TTC/DRAC/CPA/PET scoring.",
+        metrics: "Exposure-normalized crossing rankings with privacy-blurred H.264 evidence clips and authority reports.",
+      },
+      {
+        name: "WorkforceIQ",
+        contribution: "Designed a multi-agent HR orchestrator (Recruitment, Interview, Policy RAG) with explainable formulas and human-in-the-loop approval.",
+        metrics: "Cited policy RAG across 5 HR PDFs with auditable approve/reject decision workflows.",
       },
     ],
     interviewReadiness: [
